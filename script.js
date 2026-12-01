@@ -1,0 +1,4 @@
+const weddingDate = new Date("2027-01-18T11:00:00+05:30").getTime();
+function updateCountdown(){const diff=Math.max(0,weddingDate-Date.now());const values={days:Math.floor(diff/86400000),hours:Math.floor(diff/3600000)%24,minutes:Math.floor(diff/60000)%60,seconds:Math.floor(diff/1000)%60};Object.entries(values).forEach(([key,value])=>{const el=document.getElementById(key);if(el)el.textContent=String(value).padStart(2,"0")})}
+function handleRSVP(event){event.preventDefault();const name=new FormData(event.target).get("name");const message=document.getElementById("form-message");message.textContent=`Thank you, ${name}! Your RSVP is noted with love.`;event.target.reset()}
+updateCountdown();setInterval(updateCountdown,1000);
