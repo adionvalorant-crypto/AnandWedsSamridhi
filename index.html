@@ -198,6 +198,19 @@ footer{position:relative;z-index:2;padding:30px 20px 80px;color:var(--muted);fon
 .ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ytlink{font-family:'Tiro Devanagari Hindi',serif;font-size:16px;margin-top:10px}
 .ytlink a{color:var(--gold)}
+
+/* ===== luxury polish layer ===== */
+::selection{background:var(--gold);color:var(--night)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 15% 15%,rgba(255,200,110,.07),transparent 25%),radial-gradient(circle at 90% 65%,rgba(255,107,139,.07),transparent 30%);mix-blend-mode:screen}
+section{scroll-margin-top:24px}
+.quick-nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:9px;padding:10px 8px;border:1px solid rgba(245,198,107,.35);border-radius:999px;background:rgba(7,11,31,.62);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .5s}
+body:not(.locked) .quick-nav{opacity:1;pointer-events:auto}
+.quick-nav a{width:8px;height:8px;border-radius:50%;display:block;background:rgba(245,198,107,.35);transition:transform .25s,background .25s,box-shadow .25s}
+.quick-nav a:hover,.quick-nav a.active{transform:scale(1.65);background:var(--gold2);box-shadow:0 0 10px var(--gold)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:'Cinzel',serif;font-size:9px;letter-spacing:.28em;color:var(--muted);animation:breathe 2.4s ease-in-out infinite;z-index:4}
+.scroll-hint:after{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);margin:10px auto 0}
+@media(max-width:640px){.quick-nav{right:10px}.scroll-hint{bottom:14px}.hero{padding-top:24px}}
 </style>
 </head>
 <body class="locked">
@@ -533,6 +546,15 @@ document.getElementById('blessForm').addEventListener('submit', e => {
   document.getElementById('waLink').href = 'https://wa.me/919977140757?text=' + encodeURIComponent(msg + '\n– ' + name);
   document.getElementById('sent').classList.add('show');
 });
+
+/* luxury polish: active section tracking + gentle image loading */
+document.querySelectorAll('img').forEach(img=>{img.loading='lazy';img.decoding='async';});
+const navDots=[...document.querySelectorAll('.quick-nav a')];
+const navTargets=['events','venue','countbox','bless'].map(id=>document.getElementById(id)).filter(Boolean);
+if('IntersectionObserver' in window && navTargets.length){
+  const navIO=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const i=navTargets.indexOf(entry.target);navDots.forEach((d,j)=>d.classList.toggle('active',j===i));}}),{threshold:.35});
+  navTargets.forEach(t=>navIO.observe(t));
+}
 </script>
 </body>
 </html>
