@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f3eb" />
+  <title>Anand & Samridhi | Our Wedding</title>
+  <meta name="description" content="The wedding celebration of Anand and Samridhi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">A <span>&</span> S</a>
+    <nav aria-label="Main navigation">
+      <a href="#story">Our story</a><a href="#events">Events</a><a href="#rsvp">RSVP</a>
+    </nav>
+    <a class="nav-cta" href="#rsvp">Join us</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Together with our families</p>
+        <h1>Anand<br><em>&</em> Samridhi</h1>
+        <p class="hero-subtitle">are getting married</p>
+        <div class="hero-date"><span>18</span><span class="rule"></span><span>January 2027</span></div>
+        <a class="button button-dark" href="#events">Explore the celebration <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Decorative wedding illustration">
+        <div class="sun"></div><div class="arch"></div><div class="arch-inner"></div>
+        <div class="floral floral-left">✦</div><div class="floral floral-right">✿</div>
+        <div class="hero-caption">A new chapter<br>begins here</div>
+      </div>
+    </section>
+
+    <section class="intro section" id="story">
+      <p class="eyebrow">Save the date</p>
+      <h2>Two hearts,<br><em>one beautiful beginning.</em></h2>
+      <p class="intro-text">We’re so excited to celebrate this new chapter with the people who make our lives so special. Keep this date close — we can’t wait to see you there.</p>
+      <div class="countdown" aria-label="Countdown to the wedding">
+        <div><strong id="days">--</strong><span>days</span></div><i>:</i>
+        <div><strong id="hours">--</strong><span>hours</span></div><i>:</i>
+        <div><strong id="minutes">--</strong><span>minutes</span></div><i>:</i>
+        <div><strong id="seconds">--</strong><span>seconds</span></div>
+      </div>
+    </section>
+
+    <section class="events section" id="events">
+      <div class="section-heading"><div><p class="eyebrow">The celebration</p><h2>Come for the love,<br><em>stay for the joy.</em></h2></div><p class="section-note">A weekend of traditions,<br>togetherness and dancing.</p></div>
+      <div class="event-grid">
+        <article class="event-card"><p class="event-number">01</p><div><p class="event-type">The welcome</p><h3>Mehendi & Sangeet</h3><p>Friday, 17 January 2027<br>6:00 PM onwards<br>Rang Mahal, Jaipur</p></div><span class="event-icon">✽</span></article>
+        <article class="event-card featured"><p class="event-number">02</p><div><p class="event-type">The ceremony</p><h3>Wedding</h3><p>Saturday, 18 January 2027<br>11:00 AM onwards<br>Rang Mahal, Jaipur</p></div><span class="event-icon">♡</span></article>
+        <article class="event-card"><p class="event-number">03</p><div><p class="event-type">The farewell</p><h3>Reception</h3><p>Saturday, 18 January 2027<br>7:30 PM onwards<br>Rang Mahal, Jaipur</p></div><span class="event-icon">✺</span></article>
+      </div>
+    </section>
+
+    <section class="quote section"><div class="quote-mark">“</div><blockquote>Wherever you are,<br>that’s where I want to be.</blockquote><p>— Anand & Samridhi</p></section>
+
+    <section class="rsvp section" id="rsvp">
+      <div class="rsvp-card"><div><p class="eyebrow">We hope you’ll be there</p><h2>Will you join<br><em>our forever?</em></h2></div><form onsubmit="handleRSVP(event)"><label>Name<input required name="name" placeholder="Your name" /></label><label>Will you be joining us?<select name="attendance"><option>Joyfully accepts</option><option>Regretfully declines</option></select></label><button class="button button-light" type="submit">Send RSVP <span>↗</span></button><p class="form-message" id="form-message" role="status"></p></form></div>
+    </section>
+  </main>
+
+  <footer><p class="brand">A <span>&</span> S</p><p>Made with love for our favourite people.</p><p>© 2027 Anand & Samridhi</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
